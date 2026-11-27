@@ -1,0 +1,6 @@
+{
+  "name": "BreatheWise AI",
+  "description": "Urban Air Quality Assistant for exploring AQI, major pollutants, outdoor and indoor recommendations, and AI-powered daily air quality guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

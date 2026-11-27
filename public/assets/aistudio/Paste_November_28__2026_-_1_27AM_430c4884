@@ -1,0 +1,1347 @@
+BREATHEWISE AI – MULTILINGUAL & VOICE-ENABLED ASSISTANT
+Upgrade the existing BreatheWise AI application with multilingual support and an accessible voice interaction experience.
+IMPORTANT:
+Preserve the existing architecture, UI, components and working features. Do not rebuild the application.
+Indian Language Support
+Add language support for:
+English
+Kannada
+Hindi
+Tamil
+Telugu
+Malayalam
+Marathi
+Create a language selector that is accessible from the main navigation and assistant interface.
+Interface Translation
+Translate important interface elements:
+Navigation labels.
+Dashboard headings.
+AQI category descriptions.
+Planner recommendations.
+Alert messages.
+Buttons and onboarding instructions.
+Error and loading messages.
+Use consistent translations. Avoid mixing languages unnecessarily.
+Multilingual AI Assistant
+Allow users to:
+Ask environmental questions in supported languages.
+Receive answers in their selected language.
+Switch languages during conversations.
+Receive simple explanations of AQI and pollution trends.
+Preserve the accuracy of environmental terminology and numerical measurements.
+Voice Interaction
+Add optional voice features:
+Microphone button for speech input.
+Speech-to-text where browser support exists.
+Text-to-speech for assistant responses.
+Language-aware voice selection where available.
+Clear controls to start, stop and cancel voice interaction.
+Request microphone permission only when the user chooses voice input.
+Accessibility
+Provide keyboard-accessible controls.
+Include visible microphone status.
+Provide text alternatives for spoken responses.
+Handle unsupported browsers gracefully.
+Allow users to use the entire application without voice features.
+Technical Implementation
+Reuse the existing Gemini backend integration.
+Keep API keys on the backend.
+Use browser-supported speech APIs where appropriate.
+Do not introduce unnecessary paid services.
+Do not claim a language or voice feature works unless tested.
+Final Testing
+Test:
+Language switching.
+Translation consistency.
+Multilingual assistant conversations.
+Speech recognition.
+Text-to-speech.
+Microphone permission denial.
+Mobile and desktop compatibility.
+FINAL GOAL:
+Make BreatheWise AI accessible to more Indian users through reliable multilingual and optional voice interaction while preserving all existing features.
+BREATHEWISE AI – SMART NOTIFICATION & ALERT INTELLIGENCE
+Upgrade the existing BreatheWise AI notification system with intelligent, personalised and reliable environmental alerts.
+IMPORTANT:
+Preserve the existing architecture, UI, components and working features. Do not rebuild the application.
+AQI Alert Engine
+Create configurable alerts for:
+AQI category changes.
+Significant AQI increases.
+Deteriorating pollution trends.
+Availability of improved air-quality periods.
+Changes in selected neighbourhoods.
+Only generate alerts when supported by valid data.
+Personalised Alerts
+Use existing onboarding preferences:
+Preferred city.
+Selected activity type.
+Commute preferences.
+Preferred language.
+Notification preferences.
+Allow users to customise their alert thresholds and disable unwanted alert types.
+Alert Centre
+Create a dedicated notification centre containing:
+Recent alerts.
+Alert severity.
+Location.
+Observation timestamp.
+Data source.
+Short explanation.
+Recommended next step.
+Add options to mark alerts as read and clear dismissed alerts.
+Notification Delivery
+Inspect the existing notification architecture.
+Where supported, implement:
+In-app notifications.
+Optional browser notifications.
+Permission request only after user interaction.
+Notification preference management.
+Do not claim background or push notifications work without a properly configured delivery mechanism.
+Intelligent Alert Explanations
+Use Gemini to explain why an alert was triggered.
+Provide:
+What changed.
+Which observation supports it.
+Why it matters.
+What practical action the user may consider.
+Gemini must not invent AQI readings or trigger conditions.
+Reliability
+Prevent duplicate alerts.
+Avoid excessive notifications.
+Handle unavailable data.
+Handle permission denial.
+Respect user preferences.
+Clearly distinguish measured changes from simulated alerts.
+Final Testing
+Test alert generation, threshold changes, notification permissions, duplicate prevention, language settings and mobile responsiveness.
+FINAL GOAL:
+Deliver a trustworthy, user-controlled environmental alert system integrated with the existing BreatheWise AI application.
+BREATHEWISE AI – COMPLETE ACADEMIC PROJECT REPORT
+Prepare a comprehensive undergraduate Computer Science Engineering project report for the existing BreatheWise AI application.
+IMPORTANT:
+Use the actual source code and implemented functionality as the basis. Do not invent features, experimental results, datasets or implementation details.
+Report Structure
+Prepare the following chapters:
+Title Page
+Certificate
+Declaration
+Acknowledgement
+Abstract
+Table of Contents
+List of Figures
+List of Tables
+Introduction
+Problem Statement
+Objectives
+Literature Review
+Existing System
+Proposed System
+Feasibility Study
+Software and Hardware Requirements
+System Architecture
+Module Description
+System Design
+Data Flow Diagrams
+Use Case Diagram
+Database or Data Storage Design, if applicable
+Implementation Details
+Testing and Validation
+Results and Screenshots
+Limitations
+Future Scope
+Conclusion
+References
+Technical Content
+Explain the actual implementation of:
+React and TypeScript frontend.
+Express and TypeScript backend.
+Gemini API integration.
+AQI categorisation.
+Air-quality trend analysis.
+AI-powered daily planning.
+Multi-city comparison.
+Notification functionality.
+Environmental knowledge assistant.
+External API integrations.
+Diagrams
+Prepare clear diagrams for:
+Overall system architecture.
+Application workflow.
+Data flow.
+AI recommendation process.
+User interaction.
+Backend API communication.
+Use accurate component names and actual project relationships.
+Screenshots
+Identify where genuine screenshots should be inserted:
+Landing page.
+Onboarding.
+Main dashboard.
+AQI trend intelligence.
+AI planner.
+City comparison.
+Alert centre.
+Environmental assistant.
+Do not generate fake screenshots or claim that unavailable screens exist.
+Academic Formatting
+Use:
+Clear engineering-level English.
+Consistent chapter numbering.
+Proper figure and table captions.
+Formal academic writing.
+Consistent terminology.
+Genuine references.
+Keep the report suitable for an undergraduate CSE project submission. Do not invent college certificates, signatures, guide names or approval details.
+Final Deliverables
+Prepare a complete editable report structure and identify all missing information that must be supplied by the student.
+FINAL GOAL:
+Create a technically accurate, professional academic project report for BreatheWise AI that can be reviewed, completed and submitted to the college.
+BREATHEWISE AI – FINAL PROJECT QUALITY SCORECARD
+Evaluate the complete existing BreatheWise AI application as an undergraduate CSE project.
+IMPORTANT:
+Inspect the actual source code and working application. Do not modify the application or invent test results.
+Evaluation Categories
+Evaluate the following areas:
+Problem definition and relevance.
+Frontend design and user experience.
+Backend architecture.
+Gemini API integration.
+AQI data handling and accuracy.
+Trend analysis and prediction methodology.
+AI-powered daily planning.
+Multi-city comparison.
+Smart alerts and notifications.
+Environmental knowledge assistant.
+Security and privacy.
+Performance and reliability.
+Testing and validation.
+Documentation quality.
+Deployment readiness.
+Scoring Method
+Assign each category:
+0: Not implemented.
+1: Partially implemented.
+2: Implemented but insufficiently tested.
+3: Implemented and verified.
+Calculate the total score out of 45.
+Only award a score of 3 when evidence of successful testing is available.
+Evidence-Based Evaluation
+For every category, provide:
+Current implementation status.
+Evidence inspected.
+Missing requirements.
+Identified defects.
+Recommended corrective action.
+Clearly distinguish:
+Fully working features.
+Partially working features.
+Demo or simulated features.
+Planned features.
+Features requiring external API configuration.
+Academic Evaluation
+Assess:
+Technical complexity.
+Innovation.
+Practical usefulness.
+Engineering implementation.
+AI integration.
+Project originality and presentation quality.
+Do not inflate ratings to make the project appear better.
+Final Evaluation Report
+Provide:
+Total score.
+Category-wise scorecard.
+Strongest project components.
+Weakest project components.
+Critical defects.
+Recommended fixes in priority order.
+Final assessment of academic demonstration readiness.
+Final Recommendation
+Conclude with a clear recommendation:
+Ready for demonstration.
+Ready after minor fixes.
+Requires significant improvements.
+FINAL GOAL:
+Give an honest, evidence-based assessment of BreatheWise AI so that the student knows exactly what remains before final submission.
+BREATHEWISE AI – COMPLETE SOURCE CODE WALKTHROUGH
+Analyse the complete existing BreatheWise AI source code and prepare a structured technical walkthrough for the project developer.
+IMPORTANT:
+Do not modify, rebuild or refactor the application. This task is for understanding and documentation only.
+Project Architecture
+Explain:
+Overall application architecture.
+Frontend and backend responsibilities.
+How React communicates with Express.
+How Gemini API is integrated.
+How environmental data flows through the application.
+Folder-by-Folder Explanation
+Inspect the actual repository and explain:
+Main entry points.
+Components.
+Pages and layouts.
+Hooks and state management.
+Type definitions.
+Demo and environmental datasets.
+API routes.
+Backend services.
+Configuration files.
+Do not invent folders or files that do not exist.
+Important Code Explanation
+Explain important functions and modules line by line where useful.
+Cover:
+AQI categorisation.
+Trend generation and prediction.
+Scenario evaluation.
+AI planner requests.
+Gemini response processing.
+API error handling.
+User preference management.
+Notification logic.
+City comparison.
+Environmental assistant.
+Data Flow Explanation
+Show the actual sequence for:
+A. Loading the dashboard.
+B. Retrieving environmental information.
+C. Generating an AI recommendation.
+D. Comparing multiple cities.
+E. Handling an API error.
+Use simple diagrams and accurate source-code references.
+Technical Viva Questions
+Generate 50 questions with answers covering:
+React.
+TypeScript.
+Express.
+REST APIs.
+Gemini API.
+AQI calculations.
+Data processing.
+AI recommendations.
+Security.
+Testing and deployment.
+Developer Understanding Checklist
+Create a checklist to verify that the developer understands:
+Every major module.
+Important functions.
+API request and response structures.
+Data limitations.
+External dependencies.
+Known defects.
+Deployment configuration.
+Final Deliverables
+Prepare:
+Architecture explanation.
+Folder structure explanation.
+Important function walkthrough.
+Data-flow diagrams.
+Technical viva questions.
+Developer revision checklist.
+FINAL GOAL:
+Help the developer understand and confidently explain the actual BreatheWise AI implementation rather than simply presenting an application generated with AI.
+BREATHEWISE AI – PROFESSIONAL PROJECT SHOWCASE WEBSITE
+Create a dedicated project showcase page for BreatheWise AI using the existing application's technology stack.
+IMPORTANT:
+Keep this separate from the core application experience. Do not rebuild or damage the existing BreatheWise AI dashboard.
+Hero Section
+Project name: BreatheWise AI.
+Tagline: "Plan Your Day, Not Just Your AQI."
+Professional project introduction.
+Application preview.
+Buttons for Live Demo, GitHub Repository and Project Documentation.
+Only show working links when actual URLs are available.
+Project Overview
+Explain:
+The environmental problem.
+Why traditional AQI monitoring is insufficient.
+How BreatheWise AI supports informed daily planning.
+The intended users and practical applications.
+Innovation Highlights
+Showcase implemented features:
+AQI Trend Intelligence.
+AI-powered daily planner.
+Multi-city comparison.
+Smart environmental alerts.
+Explainable AI recommendations.
+Environmental knowledge assistant.
+Clearly label experimental and planned features.
+Technology Stack
+Present the actual technologies used:
+React.
+TypeScript.
+Express.js.
+Gemini API.
+Google Maps integration, if configured.
+Other verified libraries and services.
+Architecture Showcase
+Include:
+System architecture diagram.
+Frontend-backend communication.
+AI request workflow.
+Environmental data flow.
+Use accurate architecture from the source code.
+Application Gallery
+Create a responsive screenshot gallery for:
+Landing page.
+Dashboard.
+Trend intelligence.
+AI planner.
+City comparison.
+Alert centre.
+Environmental assistant.
+Use genuine application screenshots. Do not generate fake screenshots.
+Developer and Project Information
+Include editable placeholders for:
+Developer name.
+College.
+Department.
+Academic year.
+GitHub profile.
+Contact details.
+Do not invent personal information.
+Final Quality
+Premium responsive design.
+Consistent branding.
+Smooth navigation.
+Accessible typography.
+Fast loading.
+Mobile optimisation.
+FINAL GOAL:
+Present BreatheWise AI as a polished, technically credible CSE project suitable for an academic portfolio and GitHub showcase.
+Gemini Flash Latest
+Ran for 0s
+Quota limits exceeded
+BREATHEWISE AI – MULTILINGUAL & VOICE-ENABLED ASSISTANT
+Upgrade the existing BreatheWise AI application with multilingual support and an accessible voice interaction experience.
+IMPORTANT:
+Preserve the existing architecture, UI, components and working features. Do not rebuild the application.
+Indian Language Support
+Add language support for:
+English
+Kannada
+Hindi
+Tamil
+Telugu
+Malayalam
+Marathi
+Create a language selector that is accessible from the main navigation and assistant interface.
+Interface Translation
+Translate important interface elements:
+Navigation labels.
+Dashboard headings.
+AQI category descriptions.
+Planner recommendations.
+Alert messages.
+Buttons and onboarding instructions.
+Error and loading messages.
+Use consistent translations. Avoid mixing languages unnecessarily.
+Multilingual AI Assistant
+Allow users to:
+Ask environmental questions in supported languages.
+Receive answers in their selected language.
+Switch languages during conversations.
+Receive simple explanations of AQI and pollution trends.
+Preserve the accuracy of environmental terminology and numerical measurements.
+Voice Interaction
+Add optional voice features:
+Microphone button for speech input.
+Speech-to-text where browser support exists.
+Text-to-speech for assistant responses.
+Language-aware voice selection where available.
+Clear controls to start, stop and cancel voice interaction.
+Request microphone permission only when the user chooses voice input.
+Accessibility
+Provide keyboard-accessible controls.
+Include visible microphone status.
+Provide text alternatives for spoken responses.
+Handle unsupported browsers gracefully.
+Allow users to use the entire application without voice features.
+Technical Implementation
+Reuse the existing Gemini backend integration.
+Keep API keys on the backend.
+Use browser-supported speech APIs where appropriate.
+Do not introduce unnecessary paid services.
+Do not claim a language or voice feature works unless tested.
+Final Testing
+Test:
+Language switching.
+Translation consistency.
+Multilingual assistant conversations.
+Speech recognition.
+Text-to-speech.
+Microphone permission denial.
+Mobile and desktop compatibility.
+FINAL GOAL:
+Make BreatheWise AI accessible to more Indian users through reliable multilingual and optional voice interaction while preserving all existing features.
+BREATHEWISE AI – SMART NOTIFICATION & ALERT INTELLIGENCE
+Upgrade the existing BreatheWise AI notification system with intelligent, personalised and reliable environmental alerts.
+IMPORTANT:
+Preserve the existing architecture, UI, components and working features. Do not rebuild the application.
+AQI Alert Engine
+Create configurable alerts for:
+AQI category changes.
+Significant AQI increases.
+Deteriorating pollution trends.
+Availability of improved air-quality periods.
+Changes in selected neighbourhoods.
+Only generate alerts when supported by valid data.
+Personalised Alerts
+Use existing onboarding preferences:
+Preferred city.
+Selected activity type.
+Commute preferences.
+Preferred language.
+Notification preferences.
+Allow users to customise their alert thresholds and disable unwanted alert types.
+Alert Centre
+Create a dedicated notification centre containing:
+Recent alerts.
+Alert severity.
+Location.
+Observation timestamp.
+Data source.
+Short explanation.
+Recommended next step.
+Add options to mark alerts as read and clear dismissed alerts.
+Notification Delivery
+Inspect the existing notification architecture.
+Where supported, implement:
+In-app notifications.
+Optional browser notifications.
+Permission request only after user interaction.
+Notification preference management.
+Do not claim background or push notifications work without a properly configured delivery mechanism.
+Intelligent Alert Explanations
+Use Gemini to explain why an alert was triggered.
+Provide:
+What changed.
+Which observation supports it.
+Why it matters.
+What practical action the user may consider.
+Gemini must not invent AQI readings or trigger conditions.
+Reliability
+Prevent duplicate alerts.
+Avoid excessive notifications.
+Handle unavailable data.
+Handle permission denial.
+Respect user preferences.
+Clearly distinguish measured changes from simulated alerts.
+Final Testing
+Test alert generation, threshold changes, notification permissions, duplicate prevention, language settings and mobile responsiveness.
+FINAL GOAL:
+Deliver a trustworthy, user-controlled environmental alert system integrated with the existing BreatheWise AI application.
+BREATHEWISE AI – COMPLETE ACADEMIC PROJECT REPORT
+Prepare a comprehensive undergraduate Computer Science Engineering project report for the existing BreatheWise AI application.
+IMPORTANT:
+Use the actual source code and implemented functionality as the basis. Do not invent features, experimental results, datasets or implementation details.
+Report Structure
+Prepare the following chapters:
+Title Page
+Certificate
+Declaration
+Acknowledgement
+Abstract
+Table of Contents
+List of Figures
+List of Tables
+Introduction
+Problem Statement
+Objectives
+Literature Review
+Existing System
+Proposed System
+Feasibility Study
+Software and Hardware Requirements
+System Architecture
+Module Description
+System Design
+Data Flow Diagrams
+Use Case Diagram
+Database or Data Storage Design, if applicable
+Implementation Details
+Testing and Validation
+Results and Screenshots
+Limitations
+Future Scope
+Conclusion
+References
+Technical Content
+Explain the actual implementation of:
+React and TypeScript frontend.
+Express and TypeScript backend.
+Gemini API integration.
+AQI categorisation.
+Air-quality trend analysis.
+AI-powered daily planning.
+Multi-city comparison.
+Notification functionality.
+Environmental knowledge assistant.
+External API integrations.
+Diagrams
+Prepare clear diagrams for:
+Overall system architecture.
+Application workflow.
+Data flow.
+AI recommendation process.
+User interaction.
+Backend API communication.
+Use accurate component names and actual project relationships.
+Screenshots
+Identify where genuine screenshots should be inserted:
+Landing page.
+Onboarding.
+Main dashboard.
+AQI trend intelligence.
+AI planner.
+City comparison.
+Alert centre.
+Environmental assistant.
+Do not generate fake screenshots or claim that unavailable screens exist.
+Academic Formatting
+Use:
+Clear engineering-level English.
+Consistent chapter numbering.
+Proper figure and table captions.
+Formal academic writing.
+Consistent terminology.
+Genuine references.
+Keep the report suitable for an undergraduate CSE project submission. Do not invent college certificates, signatures, guide names or approval details.
+Final Deliverables
+Prepare a complete editable report structure and identify all missing information that must be supplied by the student.
+FINAL GOAL:
+Create a technically accurate, professional academic project report for BreatheWise AI that can be reviewed, completed and submitted to the college.
+BREATHEWISE AI – FINAL PROJECT QUALITY SCORECARD
+Evaluate the complete existing BreatheWise AI application as an undergraduate CSE project.
+IMPORTANT:
+Inspect the actual source code and working application. Do not modify the application or invent test results.
+Evaluation Categories
+Evaluate the following areas:
+Problem definition and relevance.
+Frontend design and user experience.
+Backend architecture.
+Gemini API integration.
+AQI data handling and accuracy.
+Trend analysis and prediction methodology.
+AI-powered daily planning.
+Multi-city comparison.
+Smart alerts and notifications.
+Environmental knowledge assistant.
+Security and privacy.
+Performance and reliability.
+Testing and validation.
+Documentation quality.
+Deployment readiness.
+Scoring Method
+Assign each category:
+0: Not implemented.
+1: Partially implemented.
+2: Implemented but insufficiently tested.
+3: Implemented and verified.
+Calculate the total score out of 45.
+Only award a score of 3 when evidence of successful testing is available.
+Evidence-Based Evaluation
+For every category, provide:
+Current implementation status.
+Evidence inspected.
+Missing requirements.
+Identified defects.
+Recommended corrective action.
+Clearly distinguish:
+Fully working features.
+Partially working features.
+Demo or simulated features.
+Planned features.
+Features requiring external API configuration.
+Academic Evaluation
+Assess:
+Technical complexity.
+Innovation.
+Practical usefulness.
+Engineering implementation.
+AI integration.
+Project originality and presentation quality.
+Do not inflate ratings to make the project appear better.
+Final Evaluation Report
+Provide:
+Total score.
+Category-wise scorecard.
+Strongest project components.
+Weakest project components.
+Critical defects.
+Recommended fixes in priority order.
+Final assessment of academic demonstration readiness.
+Final Recommendation
+Conclude with a clear recommendation:
+Ready for demonstration.
+Ready after minor fixes.
+Requires significant improvements.
+FINAL GOAL:
+Give an honest, evidence-based assessment of BreatheWise AI so that the student knows exactly what remains before final submission.
+BREATHEWISE AI – COMPLETE SOURCE CODE WALKTHROUGH
+Analyse the complete existing BreatheWise AI source code and prepare a structured technical walkthrough for the project developer.
+IMPORTANT:
+Do not modify, rebuild or refactor the application. This task is for understanding and documentation only.
+Project Architecture
+Explain:
+Overall application architecture.
+Frontend and backend responsibilities.
+How React communicates with Express.
+How Gemini API is integrated.
+How environmental data flows through the application.
+Folder-by-Folder Explanation
+Inspect the actual repository and explain:
+Main entry points.
+Components.
+Pages and layouts.
+Hooks and state management.
+Type definitions.
+Demo and environmental datasets.
+API routes.
+Backend services.
+Configuration files.
+Do not invent folders or files that do not exist.
+Important Code Explanation
+Explain important functions and modules line by line where useful.
+Cover:
+AQI categorisation.
+Trend generation and prediction.
+Scenario evaluation.
+AI planner requests.
+Gemini response processing.
+API error handling.
+User preference management.
+Notification logic.
+City comparison.
+Environmental assistant.
+Data Flow Explanation
+Show the actual sequence for:
+A. Loading the dashboard.
+B. Retrieving environmental information.
+C. Generating an AI recommendation.
+D. Comparing multiple cities.
+E. Handling an API error.
+Use simple diagrams and accurate source-code references.
+Technical Viva Questions
+Generate 50 questions with answers covering:
+React.
+TypeScript.
+Express.
+REST APIs.
+Gemini API.
+AQI calculations.
+Data processing.
+AI recommendations.
+Security.
+Testing and deployment.
+Developer Understanding Checklist
+Create a checklist to verify that the developer understands:
+Every major module.
+Important functions.
+API request and response structures.
+Data limitations.
+External dependencies.
+Known defects.
+Deployment configuration.
+Final Deliverables
+Prepare:
+Architecture explanation.
+Folder structure explanation.
+Important function walkthrough.
+Data-flow diagrams.
+Technical viva questions.
+Developer revision checklist.
+FINAL GOAL:
+Help the developer understand and confidently explain the actual BreatheWise AI implementation rather than simply presenting an application generated with AI.
+BREATHEWISE AI – PROFESSIONAL PROJECT SHOWCASE WEBSITE
+Create a dedicated project showcase page for BreatheWise AI using the existing application's technology stack.
+IMPORTANT:
+Keep this separate from the core application experience. Do not rebuild or damage the existing BreatheWise AI dashboard.
+Hero Section
+Project name: BreatheWise AI.
+Tagline: "Plan Your Day, Not Just Your AQI."
+Professional project introduction.
+Application preview.
+Buttons for Live Demo, GitHub Repository and Project Documentation.
+Only show working links when actual URLs are available.
+Project Overview
+Explain:
+The environmental problem.
+Why traditional AQI monitoring is insufficient.
+How BreatheWise AI supports informed daily planning.
+The intended users and practical applications.
+Innovation Highlights
+Showcase implemented features:
+AQI Trend Intelligence.
+AI-powered daily planner.
+Multi-city comparison.
+Smart environmental alerts.
+Explainable AI recommendations.
+Environmental knowledge assistant.
+Clearly label experimental and planned features.
+Technology Stack
+Present the actual technologies used:
+React.
+TypeScript.
+Express.js.
+Gemini API.
+Google Maps integration, if configured.
+Other verified libraries and services.
+Architecture Showcase
+Include:
+System architecture diagram.
+Frontend-backend communication.
+AI request workflow.
+Environmental data flow.
+Use accurate architecture from the source code.
+Application Gallery
+Create a responsive screenshot gallery for:
+Landing page.
+Dashboard.
+Trend intelligence.
+AI planner.
+City comparison.
+Alert centre.
+Environmental assistant.
+Use genuine application screenshots. Do not generate fake screenshots.
+Developer and Project Information
+Include editable placeholders for:
+Developer name.
+College.
+Department.
+Academic year.
+GitHub profile.
+Contact details.
+Do not invent personal information.
+Final Quality
+Premium responsive design.
+Consistent branding.
+Smooth navigation.
+Accessible typography.
+Fast loading.
+Mobile optimisation.
+FINAL GOAL:
+Present BreatheWise AI as a polished, technically credible CSE project suitable for an academic portfolio and GitHub showcase
+BREATHEWISE AI – AUTOMATED TESTING & CI/CD PIPELINE
+Improve the existing BreatheWise AI development workflow by introducing automated quality checks and a reliable continuous integration pipeline.
+IMPORTANT:
+Preserve the existing application architecture and all working features. Do not rebuild the project or introduce unnecessary dependencies.
+Testing Infrastructure
+Inspect the existing testing setup.
+Where appropriate, configure:
+Unit testing.
+React component testing.
+Backend API testing.
+TypeScript type checking.
+Production build verification.
+Use testing tools compatible with the existing project.
+Critical Test Coverage
+Prioritise tests for:
+AQI categorisation.
+Environmental data validation.
+Trend calculations.
+Scenario evaluation.
+AI request validation.
+Gemini error handling.
+API response validation.
+User preference handling.
+Notification logic.
+Do not use real paid API calls in ordinary automated tests. Mock external services where appropriate.
+GitHub Actions Integration
+Create a GitHub Actions workflow that runs on:
+Pull requests.
+Pushes to the main branch.
+The workflow should:
+Install dependencies.
+Run type checking.
+Execute automated tests.
+Run the production build.
+Report failures clearly.
+Use the actual package scripts discovered in the repository.
+Code Quality
+Check for TypeScript errors.
+Identify unused imports.
+Check formatting consistency.
+Avoid unnecessary dependencies.
+Prevent test failures from being silently ignored.
+CI/CD Security
+Never expose API keys in workflow files.
+Use GitHub Secrets for required deployment credentials.
+Avoid printing sensitive environment variables.
+Do not deploy automatically unless deployment credentials and workflow are properly configured.
+Documentation
+Update the README with:
+Testing instructions.
+Build instructions.
+CI workflow explanation.
+Required environment variables.
+Known testing limitations.
+Final Validation
+Run the configured checks and provide:
+Tests created.
+Tests executed.
+Actual results.
+Build status.
+Workflow configuration.
+Remaining gaps.
+FINAL GOAL:
+Give BreatheWise AI a maintainable automated quality-checking workflow suitable for a professional software project. Never claim tests passed unless they were actually executed.
+BREATHEWISE AI – PERFORMANCE MONITORING & OBSERVABILITY
+Improve the existing BreatheWise AI application with lightweight performance monitoring and application observability.
+IMPORTANT:
+Preserve the existing architecture, UI and working features. Do not rebuild the application or introduce unnecessary paid services.
+Backend Monitoring
+Monitor:
+API response times.
+Request counts.
+HTTP error rates.
+Gemini API failures.
+External AQI API failures.
+Server health.
+Request timeout occurrences.
+Frontend Performance
+Measure:
+Initial page loading.
+Dashboard rendering.
+Navigation responsiveness.
+API request duration.
+JavaScript errors.
+Failed resource loading.
+Use suitable browser performance APIs where available.
+Health Dashboard
+Enhance the existing health endpoint or create a separate administrative diagnostics view.
+Display:
+Backend availability.
+Gemini configuration status.
+Environmental API configuration status.
+Last successful health check.
+Recent error counts.
+Application version.
+Never expose API keys or private configuration.
+Error Monitoring
+Capture unexpected application errors.
+Provide useful error identifiers.
+Avoid logging sensitive user information.
+Prevent duplicate error reporting.
+Handle monitoring failures without breaking the application.
+Performance Optimisation
+Based on actual measurements:
+Identify slow endpoints.
+Detect unnecessary repeated API calls.
+Review large frontend components.
+Reduce unnecessary rendering.
+Optimise expensive calculations where justified.
+Do not introduce caching that could display stale AQI information without indicating its age.
+Documentation
+Create a monitoring guide explaining:
+Metrics collected.
+Where logs are stored.
+How errors are investigated.
+How health status is interpreted.
+Known monitoring limitations.
+Final Validation
+Run realistic tests and report:
+Monitoring features implemented.
+Actual metrics collected.
+Performance issues discovered.
+Optimisations performed.
+Remaining limitations.
+FINAL GOAL:
+Make BreatheWise AI easier to monitor, troubleshoot and maintain after deployment without compromising privacy or existing functionality.
+BREATHEWISE AI – ACCESSIBILITY & INCLUSIVE DESIGN AUDIT
+Improve the accessibility of the existing BreatheWise AI application while preserving its current architecture, design identity and working features.
+Visual Accessibility
+Ensure sufficient text and background contrast.
+Use readable font sizes.
+Avoid relying only on colours to communicate AQI severity.
+Add clear labels to AQI charts and indicators.
+Support browser zoom and text scaling.
+Provide visible focus indicators.
+Keyboard Navigation
+Ensure all interactive elements are keyboard accessible.
+Support logical Tab navigation.
+Provide clear focus states.
+Ensure dialogs and modals can be operated using a keyboard.
+Support Escape to close dismissible dialogs where appropriate.
+Screen Reader Support
+Add meaningful accessible labels.
+Use semantic HTML elements.
+Provide alternative text for informative images.
+Add accessible names to icon-only buttons.
+Ensure dynamic notifications can be announced appropriately.
+Describe important chart information in text.
+AQI Accessibility
+Display both colour and text-based AQI categories.
+Include numerical values and measurement units.
+Explain charts using accessible summaries.
+Distinguish historical, live and predicted readings.
+Ensure status information is understandable without visual colour cues.
+Forms and Onboarding
+Associate labels with inputs.
+Provide clear validation messages.
+Identify required and optional fields.
+Ensure language selectors and preferences are accessible.
+Make onboarding usable without a mouse.
+Responsive and Motion Accessibility
+Improve layouts at different screen sizes.
+Respect reduced-motion preferences.
+Avoid unnecessary animations.
+Ensure controls have usable touch targets.
+Final Testing
+Inspect:
+Keyboard-only navigation.
+Screen-reader compatibility.
+Colour contrast.
+Form accessibility.
+Chart descriptions.
+Mobile usability.
+Reduced-motion behaviour.
+Do not claim WCAG compliance without a proper audit.
+Final Report
+Provide:
+Accessibility issues discovered.
+Fixes actually implemented.
+Tests performed.
+Remaining accessibility limitations.
+Recommended improvements.
+FINAL GOAL:
+Make BreatheWise AI more inclusive, accessible and comfortable to use across devices and assistive technologies without breaking existing functionality.
+BREATHEWISE AI – ADVANCED ENVIRONMENTAL ANALYTICS & INSIGHTS
+Enhance the existing BreatheWise AI analytics module with meaningful environmental data analysis.
+IMPORTANT:
+Preserve the existing architecture, dashboard design and working features. Do not rebuild the application.
+Analytics Dashboard
+Create or enhance a section named "Environmental Analytics".
+Display available:
+Daily AQI patterns.
+Weekly pollution trends.
+Monthly historical comparisons.
+Pollutant concentration trends.
+City-wise AQI comparisons.
+Data availability summaries.
+Only display analytics supported by actual available data.
+Pollutant Intelligence
+Provide separate analysis for:
+PM2.5.
+PM10.
+NO2.
+SO2.
+CO.
+O3.
+Include:
+Concentration values.
+Measurement units.
+Observation timestamps.
+Relevant reference standards.
+Historical changes where available.
+Verify the applicable averaging periods and units before displaying standards.
+Intelligent Data Insights
+Generate concise insights such as:
+Highest recorded AQI period in the selected dataset.
+Lowest recorded AQI period.
+Most frequently observed AQI category.
+Pollutants with available measurements.
+Locations with comparable readings.
+Significant changes between observation periods.
+Avoid unsupported causal explanations.
+Interactive Visualisations
+Add suitable:
+Line charts.
+Bar charts.
+Comparative charts.
+Historical trend charts.
+Pollutant distribution charts.
+Every chart must include:
+Clear title.
+Axis labels.
+Units.
+Legend where required.
+Accessible text summary.
+Data-source information.
+Time-Based Filtering
+Allow users to filter available information by:
+Date range.
+City.
+Neighbourhood.
+Pollutant.
+Data source.
+Show an informative empty state when data is unavailable.
+Export and Reporting
+Where supported, allow users to export:
+Environmental analytics summaries.
+Selected chart data.
+City comparison results.
+Historical observations.
+Ensure exported reports clearly distinguish measured values from simulated or predicted information.
+Final Validation
+Test:
+Chart accuracy.
+Filter functionality.
+Data calculations.
+Export functionality.
+Responsive layouts.
+Missing-data handling.
+FINAL GOAL:
+Make BreatheWise AI a useful environmental analytics platform with transparent, evidence-based insights rather than decorative charts or unsupported conclusions.
+BREATHEWISE AI – INTELLIGENT RECOMMENDATION PERSONALISATION ENGINE
+Enhance the existing BreatheWise AI recommendation system with a unified personalisation engine.
+IMPORTANT:
+Preserve the existing architecture, components, design and working functionality. Do not rebuild the application or duplicate existing features.
+Unified Preference Engine
+Use existing onboarding preferences:
+Preferred city.
+Daily activity type.
+Commute mode.
+Preferred language.
+Outdoor activity preferences.
+Notification settings.
+Allow users to update their preferences at any time.
+Context-Aware Recommendations
+Generate relevant recommendations using available:
+Current AQI observations.
+Historical pollution trends.
+Available hourly data.
+Weather information, if configured.
+User activity preferences.
+Commute preferences.
+Clearly distinguish actual observations from estimates and simulations.
+Personalised Daily Planning
+Improve existing planner recommendations by considering:
+Preferred activity periods.
+Available lower-AQI time windows.
+Indoor and outdoor activity settings.
+Time constraints.
+User-selected priorities.
+Never guarantee that an activity is completely safe based on AQI alone.
+Recommendation Explanation
+For each recommendation, show:
+Why it was selected.
+Which data influenced it.
+Which user preferences were considered.
+Important assumptions.
+Available alternatives.
+Data confidence and limitations.
+Recommendation History
+Where appropriate, maintain a lightweight history of:
+Previous recommendations.
+Selected alternatives.
+User feedback.
+Recommendation timestamps.
+Allow users to clear this history.
+Do not collect unnecessary personal information.
+Feedback-Based Improvement
+Allow users to provide simple feedback:
+Helpful.
+Not helpful.
+Not relevant.
+Use feedback to improve preference-based ranking only when supported by a clear, explainable method.
+Do not claim the AI model learns automatically unless an actual learning mechanism is implemented.
+Technical Requirements
+Reuse existing scoring and recommendation logic.
+Avoid duplicating Gemini API requests.
+Validate all inputs and AI responses.
+Handle missing data gracefully.
+Keep sensitive API keys on the backend.
+Maintain responsive and accessible interfaces.
+Final Validation
+Test:
+Preference changes.
+Personalised recommendations.
+Missing environmental data.
+Recommendation explanations.
+Feedback handling.
+Recommendation history.
+Mobile responsiveness.
+FINAL GOAL:
+Create a consistent, transparent and useful personalisation experience across BreatheWise AI without introducing unsupported environmental or health claims.
+BREATHEWISE AI – FINAL RELEASE AUDIT & REGRESSION TESTING
+Perform a comprehensive final audit of the existing BreatheWise AI application before its Version 1.0 release.
+IMPORTANT:
+Do not rebuild the application.
+Do not introduce new features.
+Preserve the existing UI, architecture, components and functionality.
+Inspect first, identify defects, and make only necessary corrections.
+Complete Feature Audit
+Inspect every existing module, including:
+AQI dashboard.
+City and location selection.
+Live data integration.
+AQI trend intelligence.
+Environmental analytics.
+Personalised daily planner.
+Scenario simulator.
+City comparison.
+AI assistant.
+Recommendation engine.
+Notifications and alerts.
+Reports and exports.
+Onboarding and user preferences.
+Accessibility features.
+Identify features that are incomplete, duplicated, broken or only simulated.
+Data Accuracy Audit
+Verify:
+AQI category calculations.
+Pollutant units and averaging periods.
+CPCB reference standards.
+Data timestamps and time zones.
+Historical and forecast labelling.
+API response validation.
+Missing and stale data handling.
+Never label simulated data as live data or predictions as verified measurements.
+Backend and Security Audit
+Inspect:
+Express API routes.
+Gemini API integration.
+Environment variables.
+API key protection.
+Input validation.
+Error handling.
+Rate limiting.
+Request size limits.
+CORS configuration.
+Logging and sensitive information exposure.
+Keep secret keys exclusively on the backend.
+Integration Testing
+Test communication between:
+Frontend and backend.
+AQI data sources and dashboard.
+Gemini and AI features.
+Planner and recommendation engine.
+Charts and analytics.
+Export functionality.
+Check for duplicate requests, inconsistent state and broken navigation.
+Performance and Responsive Testing
+Check:
+Initial loading.
+API response handling.
+Chart rendering.
+Mobile layouts.
+Tablet layouts.
+Desktop layouts.
+Console errors.
+Unnecessary re-rendering.
+Fixing Strategy
+For every defect:
+Identify the exact file and component.
+Explain the issue.
+Make the smallest safe correction.
+Preserve existing working functionality.
+Run relevant tests again.
+Do not replace complete files unnecessarily.
+Final Release Report
+Produce:
+Features verified.
+Features partially working.
+Defects identified.
+Defects fixed.
+Tests actually executed.
+Tests that still require manual verification.
+Remaining limitations.
+Final release readiness assessment.
+Do not claim that tests passed unless they were actually executed.
+FINAL GOAL:
+Deliver a stable, integrated and honestly evaluated BreatheWise AI Version 1.0 release.
+BREATHEWISE AI – PROMPTWARS CHALLENGE DEMONSTRATION EXPERIENCE
+Continue upgrading my EXISTING BreatheWise AI application.
+This is the next development stage after all previously implemented modules and the PromptWars challenge-alignment improvements.
+IMPORTANT:
+Do not start from scratch.
+Do not rebuild the application.
+Do not remove or replace existing features.
+Preserve the current UI, architecture, components and backend.
+Reuse existing AQI data, AI assistant, daily planner, recommendation engine and analytics wherever possible.
+Implement only the improvements described below.
+Challenge-Focused User Journey
+Create a smooth demonstration journey that showcases how BreatheWise AI helps an Indian family navigate winter air pollution.
+The journey should demonstrate:
+Understanding the selected city's AQI.
+Identifying pollution-related concerns.
+Receiving practical daily routine recommendations.
+Discovering affordable indoor air-quality practices.
+Comparing alternative commuting and activity choices.
+Understanding environmental impact insights.
+Realistic Family Scenarios
+Create a few selectable demonstration scenarios using the existing simulator.
+Examples:
+A family planning its morning commute.
+A student travelling to college during poor AQI conditions.
+A family planning outdoor activities.
+A household looking for practical indoor air-quality improvements.
+Show relevant recommendations using the existing application logic.
+Challenge Requirement Visibility
+Make the following capabilities easy to discover during a demonstration:
+Winter smog guidance.
+Low-emission daily routines.
+Indoor air hacks.
+Environmental impact insights.
+AI-powered assistance.
+Reuse existing sections instead of creating duplicate modules.
+Demonstration Reliability
+Ensure:
+Every scenario works.
+Navigation is consistent.
+AI responses have appropriate fallback handling.
+Demo data is clearly identified.
+No fake live AQI readings are displayed.
+The application remains usable on mobile and desktop.
+Final Verification
+Test the complete demonstration journey and fix only issues introduced or discovered during this enhancement.
+Report the files changed, functionality verified and any remaining limitations.
+FINAL GOAL:
+Make the existing BreatheWise AI application easy for PromptWars judges to explore and understand within a short demonstration, while preserving all previous development work.
+BREATHEWISE AI – SMART LOW-EMISSION MOBILITY & DAILY ROUTINE OPTIMISER
+Continue developing the EXISTING BreatheWise AI application for the Google Developer PromptWars Virtual challenge.
+This is an incremental enhancement. Do not restart, rebuild or replace existing modules.
+Preserve:
+Existing architecture and UI.
+AQI dashboard and city selection.
+Daily planner and commute simulator.
+AI assistant and recommendation engine.
+Existing analytics and trend intelligence.
+Smart Commute Recommendations
+Enhance the existing commute planner to compare available travel choices:
+Walking.
+Cycling.
+Public transport.
+Shared transport.
+Private vehicle.
+Consider available AQI information, journey duration and user preferences.
+Do not automatically recommend walking or cycling during poor air-quality conditions.
+Low-Emission Daily Routines
+Create practical routine suggestions for:
+College students.
+Working professionals.
+Families.
+People running daily errands.
+Include options such as combining nearby errands, sharing journeys and using public transport where practical.
+AQI-Aware Activity Scheduling
+Use existing hourly AQI information to suggest more suitable activity periods.
+Show:
+Recommended time window.
+Available AQI reading.
+Alternative time window.
+Reason for the recommendation.
+Clearly identify estimated or simulated readings.
+Environmental Impact Insights
+Where reliable emission-factor data is available, estimate comparative emissions for different transport choices.
+Display:
+Transport option.
+Estimated distance.
+Estimated emissions.
+Comparison with another option.
+Data source and calculation assumptions.
+Never invent emission savings or present estimates as measured results.
+Interactive Comparison
+Allow users to compare two or more available travel choices.
+Reuse the existing comparison UI and scoring logic wherever possible.
+AI Explanation
+Use the existing Gemini assistant to explain:
+Why an alternative may be preferable.
+How it relates to local AQI.
+Possible environmental benefits.
+Practical limitations.
+Avoid unsupported health or environmental claims.
+Validation
+Test all transport options, missing data, calculations, mobile layouts and AI fallback behaviour.
+Report exactly what was implemented and what still needs verification.
+FINAL GOAL:
+Make BreatheWise AI demonstrate how smarter everyday mobility decisions can support lower-emission routines while helping users make informed decisions during winter pollution.
