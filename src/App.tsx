@@ -251,8 +251,8 @@ export default function App() {
   const isVerifiedActive =
     dataMode !== 'simulated_demo' &&
     livePayload !== null &&
-    Math.abs(livePayload.location.lat - selectedCity.lat) < 0.01 &&
-    Math.abs(livePayload.location.lng - selectedCity.lng) < 0.01;
+    Math.abs(livePayload.location.lat - selectedCity.lat) < 0.0001 &&
+    Math.abs(livePayload.location.lng - selectedCity.lng) < 0.0001;
 
   const activePollutants: PollutantReading[] = useMemo(() => {
     if (!isVerifiedActive || !livePayload) {
