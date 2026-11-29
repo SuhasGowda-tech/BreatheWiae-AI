@@ -1,9 +1,11 @@
-# BreatheWise AI — Urban Air Quality Intelligence & Daily Planning Platform
+# BreatheWise AI
+### India's Intelligent Air Quality Platform
 
-> *"Plan Your Day, Not Just Your AQI."*
+🌍 Explore air quality across India.
 
-BreatheWise AI is an India-focused, AI-powered air quality intelligence and daily activity planning platform built for Indian urban conditions. It empowers citizens to understand CPCB NAQI patterns, explore multi-city comparisons, evaluate commuting and activity trade-offs, and make informed daily decisions without relying on generic dashboards.
+🚀 **Live Demo:** [Open BreatheWise AI](https://breathewise2-ai.onrender.com)
 
+An AI-powered platform designed to help people understand air pollution, explore AQI trends, compare locations, and make informed decisions.
 ---
 
 ## Key Features
