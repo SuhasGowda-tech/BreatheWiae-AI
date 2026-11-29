@@ -353,6 +353,122 @@ async function startServer() {
   });
 
   app.use(express.json({ limit: '128kb' }));
+  // Nationwide Indian location search
+  const locationSearchCache = new Map<string, {
+    results: unknown[];
+    timestamp: number;
+  }>();
+
+  let lastNominatimRequest = 0;
+
+  app.get('/api/location-search', async (req, res) => {
+    const query = typeof req.query.q === 'string'
+      ? req.query.q.trim().slice(0, 120)
+      : '';
+
+    if (query.length < 2) {
+      res.status(400).json({ error: 'Enter at least 2 characters.' });
+      return;
+    }
+
+    const cacheKey = query.toLowerCase();
+    const cached = locationSearchCache.get(cacheKey);
+
+    if (cached && Date.now() - cached.timestamp < 24 * 60 * 60 * 1000) {
+      res.json({ results: cached.results });
+      return;
+    }
+
+    try {
+      // Respect the public Nominatim limit:
+      // no more than one request per second.
+      const elapsed = Date.now() - lastNominatimRequest;
+
+      if (elapsed < 1100) {
+        res.status(429).json({
+          error: 'Please wait a moment before searching again.'
+        });
+        return;
+      }
+
+      lastNominatimRequest = Date.now();
+
+      const url = new URL(
+        'https://nominatim.openstreetmap.org/search'
+      );
+
+      url.searchParams.set('q', query);
+      url.searchParams.set('format', 'jsonv2');
+      url.searchParams.set('countrycodes', 'in');
+      url.searchParams.set('addressdetails', '1');
+      url.searchParams.set('limit', '10');
+
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': 'BreatheWise/1.0 (India air quality location search)',
+          'Accept': 'application/json'
+        },
+        signal: AbortSignal.timeout(10000)
+      });
+
+      if (!response.ok) {
+        throw new Error('OpenStreetMap search unavailable.');
+      }
+
+      const data = await response.json() as Array<{
+        place_id: number;
+        lat: string;
+        lon: string;
+        name?: string;
+        display_name: string;
+        address?: {
+          country?: string;
+          state?: string;
+          state_district?: string;
+          county?: string;
+          city?: string;
+          town?: string;
+          village?: string;
+          hamlet?: string;
+          suburb?: string;
+        };
+      }>;
+
+      const results = data.map((place) => ({
+        id: place.place_id,
+        name:
+          place.name ||
+          place.address?.village ||
+          place.address?.hamlet ||
+          place.address?.town ||
+          place.address?.city ||
+          place.display_name.split(',')[0],
+        latitude: Number(place.lat),
+        longitude: Number(place.lon),
+        country: place.address?.country || 'India',
+        admin1: place.address?.state || '',
+        admin2:
+          place.address?.state_district ||
+          place.address?.county ||
+          '',
+        display_name: place.display_name,
+        source: 'openstreetmap'
+      }));
+
+      locationSearchCache.set(cacheKey, {
+        results,
+        timestamp: Date.now()
+      });
+
+      res.json({ results });
+    } catch (error) {
+      console.error('[Location Search] Error:', error);
+
+      res.status(502).json({
+        error: 'Location search is temporarily unavailable. Please try again.'
+      });
+    }
+  });
 
   // Rate limit all Gemini AI routes uniformly
   app.use(

@@ -36,8 +36,7 @@ import { UserPreferencesCenter, loadUserPreferences, UserPreferences } from './c
 import { LanguageCode, getStoredLanguage } from './utils/translations';
 
 const IndiaMapPicker = lazy(() =>
-  import('./components/IndiaMapPicker').then((m) => ({ default: m.IndiaMapPicker }))
-);
+  import('./components/IndiaMapPicker'));
 const AiDailyPlanner = lazy(() =>
   import('./components/AiDailyPlanner').then((m) => ({ default: m.AiDailyPlanner }))
 );

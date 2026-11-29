@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import 'leaflet/dist/leaflet.css';
 
 // Tier 1 Google Maps Platform quota & auth failure guard
 (window as unknown as { gm_authFailure?: () => void }).gm_authFailure = () => {
