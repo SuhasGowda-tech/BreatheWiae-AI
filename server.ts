@@ -411,10 +411,10 @@ async function startServer() {
         signal: AbortSignal.timeout(10000)
       });
 
-      if (!response.ok) {
-        throw new Error('OpenStreetMap search unavailable.');
+       if (!response.ok) {
+        console.error('[Location Search] Nominatim status:', response.status);
+        throw new Error(`OpenStreetMap search unavailable (${response.status}).`);
       }
-
       const data = await response.json() as Array<{
         place_id: number;
         lat: string;
