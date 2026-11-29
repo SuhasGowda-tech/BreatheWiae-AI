@@ -568,3 +568,192 @@ export async function getVerifiedAirQuality(params: {
       'OPEN_METEO_TIMEOUT'
     );
   }
+  if (!aqFetchResult.ok) {
+    throw new AirQualityUpstreamError(
+      `Open-Meteo Air Quality returned HTTP ${aqFetchResult.status}.`,
+      aqFetchResult.status === 429 ? 429 : 502,
+      'OPEN_METEO_HTTP_ERROR'
+    );
+  }
+
+  const aqJson = (await aqFetchResult.json()) as OpenMeteoAqResponse;
+  if (aqJson.error) {
+    throw new AirQualityUpstreamError(
+      aqJson.reason || 'Upstream air quality provider returned an error payload.',
+      502,
+      'OPEN_METEO_API_ERROR'
+    );
+  }
+
+  const offsetSec = typeof aqJson.utc_offset_seconds === 'number' ? aqJson.utc_offset_seconds : 19800;
+  const rawCurrentTime = aqJson.current?.time;
+  if (!rawCurrentTime) {
+    throw new AirQualityUpstreamError(
+      'Upstream air quality response omitted current observation timestamp.',
+      502,
+      'MISSING_TIMESTAMP'
+    );
+  }
+
+  const obsIso = toIsoWithOffset(rawCurrentTime, offsetSec);
+  const tsCheck = validateObservationTimestamp(obsIso, {
+    maxFutureSkewMs: 60 * 60 * 1000,
+    maxAgeMs: 48 * 60 * 60 * 1000,
+  });
+
+  if (!tsCheck.valid || tsCheck.epochMs === null) {
+    throw new AirQualityUpstreamError(
+      tsCheck.reason || 'Observation timestamp failed freshness validation.',
+      502,
+      'INVALID_TIMESTAMP'
+    );
+  }
+
+  const obsEpochMs = tsCheck.epochMs;
+  const todayDateStr = rawCurrentTime.slice(0, 10);
+  const allRecords = buildNormalizedHours(aqJson, obsEpochMs);
+  const pastRecords = allRecords.filter((r) => !r.isForecast);
+
+  if (pastRecords.length < 12) {
+    throw new AirQualityUpstreamError(
+      'Insufficient verified hourly pollutant records returned for CPCB 24h/8h averaging.',
+      422,
+      'INSUFFICIENT_HOURLY_WINDOW'
+    );
+  }
+
+  // If OpenAQ verified ground station returned sufficient live measurements, prefer it for headline AQI
+  // without ever mixing Open-Meteo values into the OpenAQ station calculation!
+  if (mode === 'live' && openAqResult) {
+    const stationCpcb = calculateCpcbAqi(openAqResult.pollutants);
+    if (stationCpcb.isSufficient && stationCpcb.aqi !== null) {
+      const todayRecords = allRecords.filter((r) => r.dateStr === todayDateStr);
+      const hourlyTrend = toHourlyTrendPoints(
+        todayRecords.length === 24 ? todayRecords : pastRecords.slice(-24),
+        'live'
+      );
+      const weeklyTrend = buildDailySeriesFromRecords(allRecords, todayDateStr, 'live');
+      const stationIso = openAqResult.observedAtIso;
+
+      const provenance: DataProvenance = {
+        status: 'live_verified',
+        providerName: `${openAqResult.stationName} (${openAqResult.providerAttribution})`,
+        providerType: 'ground_station',
+        attribution: `Ground station measurements from ${openAqResult.providerAttribution}. Hourly regional trend & weather supplemented transparently by Open-Meteo / Copernicus CAMS (CC BY 4.0) without mixing into headline AQI.`,
+        observedAtIso: stationIso,
+        observedAtDisplay: formatIstTimestamp(stationIso),
+        locationLabel: city,
+        coordinatesLabel: formatCoordinatesLabel(lat, lng),
+        averagingNote:
+          'Headline CPCB NAQI computed strictly from validated OpenAQ station sensor readings (never mixed with model/demo data).',
+        limitations:
+          'Ground station snapshots reflect instantaneous/hourly station reporting rather than full 24h rolling means where OpenAQ exposes latest values only.',
+        validPollutantCount: stationCpcb.validPollutantCount,
+        isCpcbSufficient: true,
+        validationNote: stationCpcb.validationNote,
+        cacheHit: false,
+        stationName: openAqResult.stationName,
+        stationDistanceKm: openAqResult.distanceKm,
+      };
+
+      const payload: LiveAirQualityPayload = {
+        location: { city, lat, lng },
+        aqi: stationCpcb.aqi,
+        dominantPollutant: stationCpcb.dominantPollutantSymbol,
+        pollutants: openAqResult.pollutants,
+        subIndices: stationCpcb.subIndices,
+        hourlyTrend,
+        weeklyTrend,
+        weather: weatherSnapshot,
+        weatherSource: weatherSnapshot ? 'Open-Meteo Weather API (CC BY 4.0)' : null,
+        provenance,
+      };
+      aqCache.set(cacheKey, { expiresAtMs: Date.now() + CACHE_TTL_MS, payload });
+      return payload;
+    }
+  }
+
+  // Open-Meteo / Copernicus CAMS Verified Model Feed (Live or Past-7-Day Historical)
+  const { pollutants: averagedPollutants, windowSummary } = computeCpcbWindowMeans(pastRecords);
+  const cpcb = calculateCpcbAqi(averagedPollutants);
+
+  if (!cpcb.isSufficient || cpcb.aqi === null) {
+    throw new AirQualityUpstreamError(
+      cpcb.validationNote || 'Insufficient validated pollutants from Open-Meteo for CPCB NAQI.',
+      422,
+      'CPCB_INSUFFICIENT_DATA'
+    );
+  }
+
+  const todayRecords = allRecords.filter((r) => r.dateStr === todayDateStr);
+  const hourlySource =
+    mode === 'historical'
+      ? pastRecords.slice(-24)
+      : todayRecords.length >= 18
+      ? todayRecords
+      : allRecords.slice(0, 24);
+
+  const hourlyTrend = toHourlyTrendPoints(hourlySource, mode);
+  const weeklyTrend = buildDailySeriesFromRecords(
+    mode === 'historical' ? pastRecords : allRecords,
+    todayDateStr,
+    mode
+  );
+
+  const provenance: DataProvenance =
+    mode === 'historical'
+      ? {
+          status: 'historical_verified',
+          providerName: 'Open-Meteo Air Quality Archive / Copernicus CAMS (Past 7 Days)',
+          providerType: 'atmospheric_model',
+          attribution:
+            'Historical air-quality data derived from Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo (CC BY 4.0). Not official CPCB CAAQMS ground-station readings.',
+          licenseNote: 'CC BY 4.0 (Non-commercial open attribution required)',
+          observedAtIso: obsIso,
+          observedAtDisplay: formatIstTimestamp(obsIso),
+          locationLabel: city,
+          coordinatesLabel: formatCoordinatesLabel(lat, lng),
+          averagingNote: windowSummary,
+          limitations:
+            'CAMS atmospheric reanalysis/model operates on an ~11GÇô40 km spatial grid and may smooth sharp roadside or intersection spikes compared to CPCB ground stations.',
+          validPollutantCount: cpcb.validPollutantCount,
+          isCpcbSufficient: cpcb.isSufficient,
+          validationNote: cpcb.validationNote,
+          cacheHit: false,
+        }
+      : {
+          status: 'live_verified',
+          providerName: 'Open-Meteo Air Quality / Copernicus CAMS Atmospheric Model',
+          providerType: 'atmospheric_model',
+          attribution:
+            'Live atmospheric model data from Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo (CC BY 4.0). Model-derived grid estimate GÇö not an official CPCB CAAQMS ground station reading.',
+          licenseNote: 'CC BY 4.0 (Non-commercial open attribution required)',
+          observedAtIso: obsIso,
+          observedAtDisplay: formatIstTimestamp(obsIso),
+          locationLabel: city,
+          coordinatesLabel: formatCoordinatesLabel(lat, lng),
+          averagingNote: windowSummary,
+          limitations:
+            'Represents regional ~11GÇô40 km atmospheric model concentrations rather than hyper-local curb-side CPCB/DPCC ground monitors; CO converted from -¦g/m-¦ to mg/m-¦ before CPCB breakpoint calculation.',
+          validPollutantCount: cpcb.validPollutantCount,
+          isCpcbSufficient: cpcb.isSufficient,
+          validationNote: cpcb.validationNote,
+          cacheHit: false,
+        };
+
+  const payload: LiveAirQualityPayload = {
+    location: { city, lat, lng },
+    aqi: cpcb.aqi,
+    dominantPollutant: cpcb.dominantPollutantSymbol,
+    pollutants: averagedPollutants,
+    subIndices: cpcb.subIndices,
+    hourlyTrend,
+    weeklyTrend,
+    weather: weatherSnapshot,
+    weatherSource: weatherSnapshot ? 'Open-Meteo Weather API (CC BY 4.0)' : null,
+    provenance,
+  };
+
+  aqCache.set(cacheKey, { expiresAtMs: Date.now() + CACHE_TTL_MS, payload });
+  return payload;
+}
